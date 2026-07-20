@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors — from Phase 1.5 blueprint §5 */
+  --color-background: #FBF7F2;
+  --color-surface: #FFFFFF;
+  --color-primary-text: #262220;
+  --color-secondary-text: #6B615C;
+  --color-accent: #A85C43;
+  --color-accent-dark: #7E4531;
+  --color-border: #E7DFD7;
+  --color-success: #4F7A5C;
+  --color-warning: #B98A3E;
+  --color-error: #A6483C;
+  --color-dark-surface: #211D1B;
+  --color-dark-text: #F4EDE6;
+
+  /* Typography */
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "General Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+
+  /* Easing */
+  --ease-luxury: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-primary-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-dark-text);
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+    border-radius: var(--radius-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .container-luxury {
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .container-luxury { padding-inline: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .container-luxury { padding-inline: 64px; }
+  }
+  .section-padding {
+    padding-block: 96px;
+  }
+  @media (min-width: 1024px) {
+    .section-padding { padding-block: 128px; }
+  }
+}
